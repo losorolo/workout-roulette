@@ -81,12 +81,67 @@ const Checkbox = ({ id, checked, onCheckedChange, disabled, className = "" }) =>
 
 const ExerciseImage = ({ name, gif, videoId }) => {
     const [error, setError] = useState(false);
+    const iframeRef = useRef(null);
+
+    useEffect(() => {
+        if (videoId && iframeRef.current) {
+            // Intentar establecer el volumen al 50% usando la API de YouTube
+            const setVolume = () => {
+                if (iframeRef.current && iframeRef.current.contentWindow) {
+                    iframeRef.current.contentWindow.postMessage(JSON.stringify({
+                        event: 'command',
+                        func: 'setVolume',
+                        args: [50]
+                    }), '*');
+                }
+            };
+
+            // Re-intentar un par de veces después de que cargue el iframe
+            const timers = [
+                setTimeout(setVolume, 1000),
+                setTimeout(setVolume, 2000),
+                setTimeout(setVolume, 3000)
+            ];
+
+            return () => timers.forEach(clearTimeout);
+        }
+    }, [videoId]);
+
     if (videoId) {
-        const baseUrl = `https://www.youtube.com/embed/${videoId}`;
-        const finalUrl = baseUrl.includes('?') ? `${baseUrl}&rel=0&modestbranding=1&mute=1` : `${baseUrl}?rel=0&modestbranding=1&mute=1`;
+        let finalUrl = "";
+
+        if (videoId.startsWith('http')) {
+            // Check if it's an Instagram Reel
+            if (videoId.includes('instagram.com/reel/')) {
+                // Extract base URL and ensure it has /embed/
+                const baseUrl = videoId.split('?')[0].replace(/\/$/, "");
+                finalUrl = `${baseUrl}/embed/`;
+            } else {
+                finalUrl = videoId;
+            }
+        } else {
+            // Standard YouTube ID
+            const baseUrl = `https://www.youtube.com/embed/${videoId}`;
+            // Se agrega enablejsapi=1 para poder controlar el volumen vía postMessage
+            // Y mute=0 para que empiece con sonido
+            finalUrl = baseUrl.includes('?') ?
+                `${baseUrl}&rel=0&modestbranding=1&mute=0&enablejsapi=1` :
+                `${baseUrl}?rel=0&modestbranding=1&mute=0&enablejsapi=1`;
+        }
+
         return (
             <div className="w-full h-full bg-slate-950 flex flex-col items-center justify-center overflow-hidden relative group/video">
-                <iframe width="100%" height="100%" src={finalUrl} title={name} frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen className="absolute inset-0 w-full h-full"></iframe>
+                <iframe
+                    ref={iframeRef}
+                    width="100%"
+                    height="100%"
+                    src={finalUrl}
+                    title={name}
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="absolute inset-0 w-full h-full"
+                ></iframe>
             </div>
         );
     }
@@ -203,6 +258,51 @@ const GymRoutineApp = () => {
         return saved ? JSON.parse(saved) : {};
     });
 
+    // Workout History: [{ date: 'YYYY-MM-DD', muscles: [...] }]
+    const [workoutHistory, setWorkoutHistory] = useState(() => {
+        const saved = localStorage.getItem('gym_workout_history');
+        return saved ? JSON.parse(saved) : [];
+    });
+
+    // Exercise PRs: { [exerciseName]: { weight, reps, date, best1RM } }
+    const [exercisePRs, setExercisePRs] = useState(() => {
+        const saved = localStorage.getItem('gym_exercise_prs');
+        return saved ? JSON.parse(saved) : {};
+    });
+    const [prDrafts, setPrDrafts] = useState({});
+
+    // Rest Timer
+    const [restSeconds, setRestSeconds] = useState(0);
+    const [restRunning, setRestRunning] = useState(false);
+    const [restDoneFlash, setRestDoneFlash] = useState(false);
+
+    // Screen Wake Lock
+    const [wakeLockActive, setWakeLockActive] = useState(false);
+    const wakeLockRef = useRef(null);
+
+    // Toggle for collapsible Today/Streak/Recovery dashboard
+    const [showDashboard, setShowDashboard] = useState(true);
+
+    // International basic training splits
+    const TRAINING_SPLITS = [
+        { id: 'push', name: 'Pecho + Tríceps + Hombros', short: 'Push', muscles: ['Pecho', 'Tríceps', 'Hombros'] },
+        { id: 'pull', name: 'Espalda + Bíceps', short: 'Pull', muscles: ['Espalda', 'Dorsales', 'Espalda Media', 'Bíceps'] },
+        { id: 'legs', name: 'Piernas (Cuádriceps + Isquios + Glúteos + Gemelos)', short: 'Piernas', muscles: ['Cuádriceps', 'Isquiotibiales', 'Glúteos', 'Gemelos'] },
+        { id: 'core', name: 'Core & Accesorios', short: 'Core', muscles: ['Abdominales', 'Oblicuos', 'Lumbares', 'Trapecios', 'Antebrazos', 'Aductores', 'Abductores'] },
+    ];
+
+    const getTodayISO = () => {
+        const d = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    };
+
+    const daysBetween = (isoA, isoB) => {
+        const a = new Date(isoA + 'T00:00:00');
+        const b = new Date(isoB + 'T00:00:00');
+        return Math.round((b - a) / 86400000);
+    };
+
     // Helper: Sort function for Spanish strings
     const sortSpanish = (a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' });
 
@@ -249,6 +349,167 @@ const GymRoutineApp = () => {
         localStorage.setItem('gym_completion_stats', JSON.stringify(completionStats));
     }, [completionStats]);
 
+    useEffect(() => {
+        localStorage.setItem('gym_workout_history', JSON.stringify(workoutHistory));
+    }, [workoutHistory]);
+
+    useEffect(() => {
+        localStorage.setItem('gym_exercise_prs', JSON.stringify(exercisePRs));
+    }, [exercisePRs]);
+
+    // Rest timer countdown
+    useEffect(() => {
+        if (!restRunning) return;
+        const timer = setInterval(() => {
+            setRestSeconds(prev => {
+                if (prev <= 1) {
+                    setRestRunning(false);
+                    setRestDoneFlash(true);
+                    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+                    try {
+                        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                        const osc = ctx.createOscillator();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(880, ctx.currentTime);
+                        osc.connect(ctx.destination);
+                        osc.start();
+                        osc.stop(ctx.currentTime + 0.25);
+                    } catch (_) {}
+                    setTimeout(() => setRestDoneFlash(false), 1800);
+                    return 0;
+                }
+                return prev - 1;
+            });
+        }, 1000);
+        return () => clearInterval(timer);
+    }, [restRunning]);
+
+    // Cleanup Wake Lock on unmount
+    useEffect(() => {
+        return () => {
+            if (wakeLockRef.current) {
+                wakeLockRef.current.release().catch(() => {});
+            }
+        };
+    }, []);
+
+    const toggleWakeLock = async () => {
+        if (wakeLockActive && wakeLockRef.current) {
+            await wakeLockRef.current.release().catch(() => {});
+            wakeLockRef.current = null;
+            setWakeLockActive(false);
+            return;
+        }
+        try {
+            if ('wakeLock' in navigator) {
+                wakeLockRef.current = await navigator.wakeLock.request('screen');
+                wakeLockRef.current.addEventListener('release', () => setWakeLockActive(false));
+                setWakeLockActive(true);
+            }
+        } catch (err) {
+            console.warn('Wake Lock no disponible:', err);
+        }
+    };
+
+    const startRestTimer = (secs) => {
+        setRestDoneFlash(false);
+        setRestSeconds(secs);
+        setRestRunning(true);
+    };
+
+    const finishWorkout = () => {
+        const trainedMuscles = Array.from(new Set(dailyRoutine.map(ex => ex.muscle)));
+        if (trainedMuscles.length === 0) return;
+        const today = getTodayISO();
+        setWorkoutHistory(prev => {
+            const existing = prev.find(e => e.date === today);
+            if (existing) {
+                const merged = Array.from(new Set([...(existing.muscles || []), ...trainedMuscles]));
+                return prev.map(e => e.date === today ? { ...e, muscles: merged } : e);
+            }
+            return [...prev, { date: today, muscles: trainedMuscles }];
+        });
+    };
+
+    const savePR = (exName) => {
+        const draft = prDrafts[exName] || {};
+        const w = parseFloat(draft.weight);
+        const r = parseInt(draft.reps, 10);
+        if (!w || !r || w <= 0 || r <= 0) return;
+        const est1RM = Math.round(w * (1 + r / 30) * 10) / 10;
+        const today = getTodayISO();
+        setExercisePRs(prev => {
+            const current = prev[exName];
+            const best1RM = current ? Math.max(current.best1RM || 0, est1RM) : est1RM;
+            return {
+                ...prev,
+                [exName]: { weight: w, reps: r, date: today, best1RM }
+            };
+        });
+    };
+
+    const getDaysSinceMuscle = (muscle) => {
+        const today = getTodayISO();
+        let last = null;
+        for (const entry of workoutHistory) {
+            if ((entry.muscles || []).includes(muscle)) {
+                if (!last || entry.date > last) last = entry.date;
+            }
+        }
+        return last ? daysBetween(last, today) : null;
+    };
+
+    const getSuggestedSplit = () => {
+        let best = TRAINING_SPLITS[0];
+        let bestScore = -1;
+        for (const split of TRAINING_SPLITS) {
+            const daysList = split.muscles.map(m => {
+                const d = getDaysSinceMuscle(m);
+                return d === null ? 999 : d;
+            });
+            const minDays = Math.min(...daysList);
+            if (minDays > bestScore) {
+                bestScore = minDays;
+                best = split;
+            }
+        }
+        return { split: best, daysAgo: bestScore === 999 ? null : bestScore };
+    };
+
+    const getStreakStats = () => {
+        const dates = new Set(workoutHistory.map(e => e.date));
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const firstDay = new Date(year, month, 1).getDay(); // 0=Sun
+        const startOffset = firstDay === 0 ? 6 : firstDay - 1; // Mon=0
+        const pad = n => String(n).padStart(2, '0');
+        let monthCount = 0;
+        const cells = [];
+        for (let i = 0; i < startOffset; i++) cells.push(null);
+        for (let day = 1; day <= daysInMonth; day++) {
+            const iso = `${year}-${pad(month + 1)}-${pad(day)}`;
+            const trained = dates.has(iso);
+            if (trained) monthCount++;
+            cells.push({ day, iso, trained, isToday: day === now.getDate() });
+        }
+        let streak = 0;
+        const cursor = new Date(year, month, now.getDate());
+        while (true) {
+            const iso = `${cursor.getFullYear()}-${pad(cursor.getMonth() + 1)}-${pad(cursor.getDate())}`;
+            if (dates.has(iso)) {
+                streak++;
+                cursor.setDate(cursor.getDate() - 1);
+            } else if (streak === 0 && cursor.getDate() === now.getDate()) {
+                cursor.setDate(cursor.getDate() - 1);
+            } else {
+                break;
+            }
+        }
+        return { cells, monthCount, streak, monthLabel: now.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }) };
+    };
+
     // 3. Logic
     const getToday = () => {
         const d = new Date().getDay();
@@ -257,8 +518,14 @@ const GymRoutineApp = () => {
     const currentDayName = getToday();
     const todayConfig = settings[currentDayName] || { isRest: false, muscles: [] };
 
-    const generateRoutine = () => {
-        if (todayConfig.isRest || todayConfig.muscles.length === 0) {
+    const generateRoutine = (overrideMuscles = null) => {
+        const selectedMuscles = Array.isArray(overrideMuscles) ? overrideMuscles : todayConfig.muscles;
+        if (!overrideMuscles && (todayConfig.isRest || selectedMuscles.length === 0)) {
+            setDailyRoutine([]);
+            setActiveTab('routine');
+            return;
+        }
+        if (selectedMuscles.length === 0) {
             setDailyRoutine([]);
             setActiveTab('routine');
             return;
@@ -270,8 +537,6 @@ const GymRoutineApp = () => {
 
         setTimeout(() => {
             const newRoutine = [];
-            const selectedMuscles = todayConfig.muscles;
-            if (selectedMuscles.length === 0) return;
 
             // Determine total number of exercises for this session (5 to 8)
             const targetTotal = Math.floor(Math.random() * 4) + 5; // 5, 6, 7, or 8
@@ -343,9 +608,14 @@ const GymRoutineApp = () => {
 
     // --- View Components ---
 
-    const RoutineView = () => (
-        <div className="flex-1 flex flex-col min-h-0 animate-in fade-in zoom-in-95 duration-300">
-            <div className="flex items-end justify-between border-b border-white/10 pb-4 mb-6">
+    const RoutineView = () => {
+        const { split: suggestedSplit, daysAgo } = getSuggestedSplit();
+        const streakStats = getStreakStats();
+        const coreMuscles = ['Pecho', 'Espalda', 'Dorsales', 'Hombros', 'Bíceps', 'Tríceps', 'Cuádriceps', 'Isquiotibiales', 'Glúteos', 'Gemelos', 'Abdominales', 'Trapecios'];
+
+        return (
+        <div className={`flex-1 flex flex-col min-h-0 animate-in fade-in zoom-in-95 duration-300 ${restDoneFlash ? 'ring-4 ring-primary-500 rounded-2xl' : ''}`}>
+            <div className="flex items-end justify-between border-b border-white/10 pb-4 mb-4">
                 <div>
                     <h2 className="text-4xl font-black text-white italic tracking-tighter uppercase leading-none">
                         Rutina
@@ -354,12 +624,136 @@ const GymRoutineApp = () => {
                         {currentDayName} • Entrenamiento
                     </p>
                 </div>
-                {!todayConfig.isRest && dailyRoutine.length > 0 && (
-                    <div className="text-right">
-                        <p className="text-xs text-slate-400 font-mono">{dailyRoutine.length} EJERCICIOS</p>
-                    </div>
-                )}
+                <div className="flex items-center gap-2">
+                    <button
+                        onClick={toggleWakeLock}
+                        title="Mantener pantalla encendida"
+                        className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-lg border transition-all ${wakeLockActive ? 'bg-primary-500/20 border-primary-500 text-primary-400' : 'bg-black-800 border-white/10 text-slate-400 hover:text-white'}`}
+                    >
+                        {wakeLockActive ? '☀ Activa' : '☀ Pantalla'}
+                    </button>
+                    <button
+                        onClick={() => setShowDashboard(v => !v)}
+                        className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-lg border bg-black-800 border-white/10 text-slate-400 hover:text-white transition-all"
+                    >
+                        {showDashboard ? 'Ocultar' : 'Resumen'}
+                    </button>
+                </div>
             </div>
+
+            {/* Compact Rest Timer Bar */}
+            <div className="mb-4 p-3 rounded-xl bg-black-800/80 border border-white/10 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Descanso</span>
+                    <span className={`font-mono font-black text-lg ${restDoneFlash ? 'text-primary-400 animate-pulse' : restRunning ? 'text-emerald-400' : 'text-white'}`}>
+                        {Math.floor(restSeconds / 60)}:{String(restSeconds % 60).padStart(2, '0')}
+                    </span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                    {[60, 90, 120].map(sec => (
+                        <button
+                            key={sec}
+                            onClick={() => startRestTimer(sec)}
+                            className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-primary-500 hover:text-black text-[11px] font-bold transition-colors"
+                        >
+                            {sec}s
+                        </button>
+                    ))}
+                    {(restRunning || restSeconds > 0) && (
+                        <button
+                            onClick={() => { setRestRunning(false); setRestSeconds(0); }}
+                            className="px-2 py-1 rounded-lg bg-red-500/20 text-red-400 hover:bg-red-500/30 text-[10px] font-bold"
+                        >
+                            ✕
+                        </button>
+                    )}
+                </div>
+            </div>
+
+            {/* Collapsible Dashboard: Hoy te toca + Racha + Recuperación */}
+            {showDashboard && (
+                <div className="space-y-3 mb-6">
+                    {/* 1. Hoy te toca */}
+                    <div className="p-4 rounded-2xl bg-black-800/80 border border-primary-500/30 flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-500 block">Hoy te toca</span>
+                            <h3 className="text-base font-black text-white leading-tight truncate">{suggestedSplit.name}</h3>
+                            <p className="text-[11px] text-slate-400 mt-0.5">
+                                {daysAgo === null ? 'Sin registro reciente — ideal para empezar' : `Última vez: hace ${daysAgo} ${daysAgo === 1 ? 'día' : 'días'}`}
+                            </p>
+                        </div>
+                        <button
+                            onClick={() => generateRoutine(suggestedSplit.muscles)}
+                            className="shrink-0 px-3.5 py-2 rounded-xl bg-primary-500 text-black text-xs font-black uppercase tracking-wider hover:bg-primary-400 active:scale-95 transition-all"
+                        >
+                            Generar
+                        </button>
+                    </div>
+
+                    {/* 2. Calendario de Racha Mensual */}
+                    <div className="p-4 rounded-2xl bg-black-800/60 border border-white/5">
+                        <div className="flex items-center justify-between mb-2">
+                            <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400 capitalize">{streakStats.monthLabel}</span>
+                            <div className="flex items-center gap-3 text-[11px] font-bold">
+                                <span className="text-primary-400">🔥 {streakStats.streak} {streakStats.streak === 1 ? 'día' : 'días'}</span>
+                                <span className="text-slate-400">{streakStats.monthCount} este mes</span>
+                            </div>
+                        </div>
+                        <div className="grid grid-cols-7 gap-1 text-center mb-1">
+                            {['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((d, i) => (
+                                <span key={i} className="text-[9px] font-bold text-slate-600">{d}</span>
+                            ))}
+                        </div>
+                        <div className="grid grid-cols-7 gap-1">
+                            {streakStats.cells.map((cell, i) => {
+                                if (!cell) return <div key={i} className="h-6" />;
+                                return (
+                                    <div
+                                        key={cell.iso}
+                                        className={`h-6 rounded flex items-center justify-center text-[10px] font-bold transition-colors ${
+                                            cell.trained
+                                                ? 'bg-primary-500 text-black'
+                                                : cell.isToday
+                                                ? 'bg-white/10 text-white ring-1 ring-primary-500/60'
+                                                : 'bg-black-900/60 text-slate-500'
+                                        }`}
+                                    >
+                                        {cell.day}
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+
+                    {/* 3. Estado de recuperación muscular */}
+                    <div className="p-4 rounded-2xl bg-black-800/60 border border-white/5">
+                        <div className="flex items-center justify-between mb-2">
+                            <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">Recuperación Muscular</span>
+                            <div className="flex items-center gap-2 text-[9px] font-bold uppercase text-slate-500">
+                                <span className="text-amber-400">● &lt;48h</span>
+                                <span className="text-emerald-400">● Listo</span>
+                                <span className="text-red-400">● 5+d</span>
+                            </div>
+                        </div>
+                        <div className="grid grid-cols-3 sm:grid-cols-4 gap-1.5">
+                            {coreMuscles.map(m => {
+                                const d = getDaysSinceMuscle(m);
+                                const statusClass = d !== null && d < 2
+                                    ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
+                                    : d !== null && d <= 4
+                                    ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                                    : 'bg-red-500/10 border-red-500/30 text-red-300';
+                                return (
+                                    <div key={m} className={`px-2 py-1.5 rounded-lg border text-center ${statusClass}`}>
+                                        <div className="text-[10px] font-bold truncate">{m}</div>
+                                        <div className="text-[9px] opacity-80">{d === null ? '—' : `${d}d`}</div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {todayConfig.isRest ? (
                 <div className="flex flex-col items-center justify-center p-12 mt-4 text-center border border-dashed border-white/10 rounded-3xl bg-black-800/50">
@@ -470,6 +864,43 @@ const GymRoutineApp = () => {
                                                         <ExerciseImage name={ex.name} gif={ex.gif} videoId={ex.videoId} />
                                                     </div>
 
+                                                    <div className="p-3 rounded-xl bg-black-900/70 border border-white/5 space-y-2" onClick={e => e.stopPropagation()}>
+                                                        <div className="flex items-center justify-between">
+                                                            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Registro de carga / PR</span>
+                                                            {exercisePRs[ex.name] && (
+                                                                <span className="text-[10px] font-bold text-primary-400">
+                                                                    PR: {exercisePRs[ex.name].weight}kg × {exercisePRs[ex.name].reps} (1RM ~{exercisePRs[ex.name].best1RM}kg)
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                        <div className="flex items-center gap-2">
+                                                            <input
+                                                                type="number"
+                                                                min="0"
+                                                                step="0.5"
+                                                                placeholder="kg"
+                                                                value={(prDrafts[ex.name] && prDrafts[ex.name].weight) ?? (exercisePRs[ex.name]?.weight ?? '')}
+                                                                onChange={e => setPrDrafts(prev => ({ ...prev, [ex.name]: { ...(prev[ex.name] || {}), weight: e.target.value } }))}
+                                                                className="w-20 px-2.5 py-1.5 rounded-lg bg-black-800 border border-white/10 text-xs text-white focus:outline-none focus:border-primary-500"
+                                                            />
+                                                            <input
+                                                                type="number"
+                                                                min="1"
+                                                                step="1"
+                                                                placeholder="reps"
+                                                                value={(prDrafts[ex.name] && prDrafts[ex.name].reps) ?? (exercisePRs[ex.name]?.reps ?? '')}
+                                                                onChange={e => setPrDrafts(prev => ({ ...prev, [ex.name]: { ...(prev[ex.name] || {}), reps: e.target.value } }))}
+                                                                className="w-20 px-2.5 py-1.5 rounded-lg bg-black-800 border border-white/10 text-xs text-white focus:outline-none focus:border-primary-500"
+                                                            />
+                                                            <button
+                                                                onClick={() => savePR(ex.name)}
+                                                                className="ml-auto px-3 py-1.5 rounded-lg bg-primary-500 text-black text-[11px] font-black uppercase tracking-wider hover:bg-primary-400 active:scale-95 transition-all"
+                                                            >
+                                                                Guardar
+                                                            </button>
+                                                        </div>
+                                                    </div>
+
                                                     <div className="text-center py-1">
                                                         <p className="text-[10px] text-slate-500 font-medium uppercase tracking-widest">
                                                             Veces realizadas este ejercicio: {completionStats[ex.name] || 0}
@@ -481,12 +912,21 @@ const GymRoutineApp = () => {
                                     </div>
                                 );
                             })}
+                            {dailyRoutine.length > 0 && (
+                                <div className="pt-2">
+                                    <Button onClick={finishWorkout} className="w-full rounded-xl">
+                                        <Icon name="CheckCircle2" className="w-5 h-5 mr-2" />
+                                        Finalizar Rutina de Hoy
+                                    </Button>
+                                </div>
+                            )}
                         </div>
                     )}
                 </div>
             )}
         </div>
-    );
+        );
+    };
 
     const SetupView = () => (
         <div className="space-y-6 pb-24 animate-in fade-in slide-in-from-bottom-4 duration-300">
