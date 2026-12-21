@@ -1,31 +1,27 @@
 {
     "Abdominales": [
         {
-            "name": "3/4 Abdominales",
-            "videoId": "aYt-VyQWw98"
+            "name": "Abdominales varios",
+            "videoId": "8kCkCJRQbPg"
         },
         {
-            "name": "Ab Crunch Máquina",
+            "name": "Abdominales varios",
+            "videoId": "https://www.instagram.com/p/DP9cPcfiZL0/embed/"
+        },
+        {
+            "name": "Abdominales varios",
+            "videoId": "https://www.instagram.com/p/DGdvJBURmIG/embed/"
+        },
+        {
+            "name": "Crunch en máquina",
             "videoId": "l98-SYsMO0s"
         },
         {
             "name": "Rueda Abdominal",
-            "videoId": "fJ0ulh6Gfa8"
+            "videoId": "fJ0ulh6Gfa8?start=15"
         },
         {
-            "name": "Advanced Pesa Rusa Windmill",
-            "videoId": "2mQKCGg0brA"
-        },
-        {
-            "name": "Air Bike",
-            "videoId": "7bWAYBhUM2o"
-        },
-        {
-            "name": "Tacones de Tacón Alternativos",
-            "videoId": "mPOcOpZsaUc"
-        },
-        {
-            "name": "Barra Ab Rollout",
+            "name": "Rueda Abdominal",
             "videoId": "pTOsnzYMiXc"
         },
         {
@@ -43,10 +39,6 @@
         {
             "name": "Bent-knee Cadera Elevación",
             "videoId": "T2KkMuOBgvs"
-        },
-        {
-            "name": "Prensa Doblada",
-            "videoId": "6N9ZbRF7tkY"
         },
         {
             "name": "Butt-ups",
@@ -113,10 +105,6 @@
             "videoId": "2mQKCGg0brA"
         },
         {
-            "name": "Mancuerna Lateral Bend",
-            "videoId": "HFf5WDmtHuE"
-        },
-        {
             "name": "Codo a Rodilla",
             "videoId": "1VLSczcwgJs"
         },
@@ -133,7 +121,7 @@
             "videoId": "GPBVNHl5cS8"
         },
         {
-            "name": "Flat Bench Tumbado Elevación de Piernas",
+            "name": "elevación de piernas con negativo",
             "videoId": "zBgq2y3ZnBQ"
         },
         {
@@ -185,20 +173,8 @@
             "videoId": "wEPCbpL_S50"
         },
         {
-            "name": "Pierna Pull-in",
-            "videoId": "8F5UWnWLVNM"
-        },
-        {
-            "name": "Crujidos Oblicuos",
-            "videoId": "IZbCCb5m-v0"
-        },
-        {
             "name": "Oblique Crunches - On The Suelo",
             "videoId": "sl3PXrcyySA"
-        },
-        {
-            "name": "Un Brazo Alto-pulley Polea Lateral Bends",
-            "videoId": "wi8D8YHRMlA"
         },
         {
             "name": "Balón Medicinal",
@@ -219,10 +195,6 @@
         {
             "name": "Plancha",
             "videoId": "nEsJqQAEoyI"
-        },
-        {
-            "name": "Disco Twist",
-            "videoId": "v1caxuEPeok"
         },
         {
             "name": "Pulse Sit-up",
@@ -298,10 +270,6 @@
             "videoId": "pa0Shce_JUQ"
         },
         {
-            "name": "Crunch con Flexión",
-            "videoId": "uqUQgjpHm2k"
-        },
-        {
             "name": "Flexión lateral con Mancuerna",
             "videoId": "kqr_IjiUuyY"
         },
@@ -310,16 +278,8 @@
             "videoId": "_ql-IiNlPS0"
         },
         {
-            "name": "Weighted Abdominaless - With Bandas",
-            "videoId": "3HyvtSrJSLk"
-        },
-        {
             "name": "Sprints de Viento",
             "videoId": "mYoh_LKtrQ8"
-        },
-        {
-            "name": "Curl en la Parte Inferior de la Espalda",
-            "videoId": "sK1vbkKtQ4A"
         },
         {
             "name": "Estiramiento por Encima de la Cabeza",
@@ -328,10 +288,6 @@
         {
             "name": "Patada de Tijera",
             "videoId": "LiOQUEErBmc"
-        },
-        {
-            "name": "Estiramiento por Encima de la Cabeza Sentado",
-            "videoId": "hXh_XsMWgV8"
         },
         {
             "name": "Estiramiento Lateral de Pie",
@@ -354,10 +310,6 @@
             "videoId": "GNcHaPGP_E8"
         },
         {
-            "name": "Supine One-arm Sobre la Cabeza Thremo",
-            "videoId": "MvQGUQNDOPE"
-        },
-        {
             "name": "Lanzamiento por Encima de la Cabeza",
             "videoId": "uPqAd82GUfY"
         },
@@ -378,7 +330,7 @@
             "videoId": ""
         },
         {
-            "name": "Sentadillas Smith con peso en talones",
+            "name": "Sentadillas en Smith con elevación",
             "videoId": "4ctS6nn1RoM"
         },
         {
@@ -386,8 +338,20 @@
             "videoId": ""
         },
         {
+            "name": "Open Palm Pesa Rusa Cargada",
+            "videoId": "W2mwlXn3FSw"
+        },
+        {
+            "name": "Frontal Elevación de Piernass",
+            "videoId": "z0ZLpV41ijY"
+        },
+        {
+            "name": "Crunch con Flexión",
+            "videoId": "HLAPlJhxqEE"
+        },
+        {
             "name": "Levantamiento Turco",
-            "videoId": "0-0T3hK3u4k"
+            "videoId": "XVEMTDlNLyU"
         }
     ],
     "Bíceps": [
@@ -398,10 +362,6 @@
         {
             "name": "Curl con Mancuernas Inclinado Alternativo",
             "videoId": "nw2Y9iHHzlU"
-        },
-        {
-            "name": "Curl de Barbilla",
-            "videoId": "Qfps6vvpFwM"
         },
         {
             "name": "Rizos de Barbilla Recostados Contra Una Inclinación",
@@ -424,16 +384,8 @@
             "videoId": "xSjxtgIyyKQ"
         },
         {
-            "name": "Curl de Barbilla de Pie de Agarre Apretado",
-            "videoId": "YkAcY9-6DoE"
-        },
-        {
             "name": "Curl de Martillo de Cuerpo Cruzado",
             "videoId": "Xfp9_TCvba0"
-        },
-        {
-            "name": "Curl de Arrastre",
-            "videoId": "0s8h5cO8g_Y"
         },
         {
             "name": "Curl de Bíceps Alternativo con Mancuernas",
@@ -512,10 +464,6 @@
             "videoId": "5Tp5O-AvMkM"
         },
         {
-            "name": "Curl Concentrado con Barra",
-            "videoId": "0AUGkch3pzQ"
-        },
-        {
             "name": "Curl con Mancuernas Sentado",
             "videoId": "C51tXS0GTJQ"
         },
@@ -548,10 +496,6 @@
             "videoId": "pTizWI1NcYo"
         },
         {
-            "name": "Bancada Inclinada con Mancuernas de Un Brazo de Pie",
-            "videoId": "DfgI6sGn9iQ"
-        },
-        {
             "name": "Curl de Predicador con Mancuernas de Dos Brazos",
             "videoId": "Q747OxJcpYQ"
         },
@@ -576,10 +520,6 @@
             "videoId": "P9nwmkCdjxI"
         },
         {
-            "name": "Arm Curl (Máquina)",
-            "videoId": "JpGL-2-3-4"
-        },
-        {
             "name": "Curl con Mancuerna",
             "videoId": "sAq_ocpRh_I"
         },
@@ -588,20 +528,36 @@
             "videoId": "sAq_ocpRh_I"
         },
         {
-            "name": "Curl 21",
-            "videoId": "qf6iz7sbaKs"
-        },
-        {
             "name": "Parado con Barra",
             "videoId": "kwG2ipFRgfo"
         },
         {
-            "name": "Banco Scott",
-            "videoId": "oW2rLz10eQ8"
+            "name": "Mancuerna Recostado Pronation",
+            "videoId": "fP0JSmbdFNI"
+        },
+        {
+            "name": "Mancuerna Recostado Supination",
+            "videoId": "nWh5BDD2rlY"
+        },
+        {
+            "name": "Curl de Arrastre",
+            "videoId": "16zAqGDsMI0"
+        },
+        {
+            "name": "Curl Concentrado con Barra",
+            "videoId": "fP0JSmbdFNI"
         },
         {
             "name": "Curl Concentrado",
-            "videoId": "0AUGkch3pzQ"
+            "videoId": "fP0JSmbdFNI"
+        },
+        {
+            "name": "Curl 21",
+            "videoId": "RadovrRJ7xc"
+        },
+        {
+            "name": "Banco Scott",
+            "videoId": "REKWkEEWWiQ"
         }
     ],
     "Gemelos": [
@@ -692,17 +648,21 @@
         },
         {
             "name": "Gemelos en Máquina",
-            "videoId": "ymM9M5G2_aw"
+            "videoId": "3ra-uyR1Aus"
         }
     ],
     "Pecho": [
         {
-            "name": "Press de Suelo",
-            "videoId": "1kksf_bruJA"
+            "name": "Weighted Abdominaless - With Bandas",
+            "videoId": "3HyvtSrJSLk"
         },
         {
-            "name": "Around The Worlds",
-            "videoId": "daW72g6X3Y4"
+            "name": "Bancada Inclinada con Mancuernas de Un Brazo de Pie",
+            "videoId": "DfgI6sGn9iQ"
+        },
+        {
+            "name": "Press de Suelo",
+            "videoId": "1kksf_bruJA"
         },
         {
             "name": "Barbell Bench Press - Medium Grip",
@@ -737,16 +697,12 @@
             "videoId": "WNtBIde3Qks"
         },
         {
-            "name": "Polea Iron Cross",
-            "videoId": "taI4XcxxEww"
-        },
-        {
             "name": "Clock Push-up",
             "videoId": "wMXIYWbQy6U"
         },
         {
             "name": "Cross Over - With Bandas",
-            "videoId": "h9CdyxKIq94"
+            "videoId": "wjlSDvzxaGQ"
         },
         {
             "name": "Decline Barbell Bench Press",
@@ -829,14 +785,6 @@
             "videoId": "NV8b_WAMi5E"
         },
         {
-            "name": "Neck Press",
-            "videoId": "6I16sXCjHJI"
-        },
-        {
-            "name": "One-arm Flat Bench Mancuerna Aperturase",
-            "videoId": "-9K3097IjD0"
-        },
-        {
             "name": "Plyo Pesa Rusa Pushups",
             "videoId": "efZqnVlcnkk"
         },
@@ -889,10 +837,6 @@
             "videoId": "NsAxy8nopJk"
         },
         {
-            "name": "Svend Press",
-            "videoId": "FLnbv2rXrUo"
-        },
-        {
             "name": "Wide-grip Barbell Bench Press",
             "videoId": "gSNNS5awnP4"
         },
@@ -933,10 +877,6 @@
             "videoId": "ftTjW4Fc3Xc"
         },
         {
-            "name": "Heavy Bag Thrust",
-            "videoId": "CkReV7OLLjE"
-        },
-        {
             "name": "Inclinado Push-up Depth Salto",
             "videoId": "ERCdOvoEeVU"
         },
@@ -961,10 +901,6 @@
             "videoId": "u3RZXe1kqLA"
         },
         {
-            "name": "Press Hammer",
-            "videoId": "M3rI9y3yJg"
-        },
-        {
             "name": "Press con Barra",
             "videoId": "rT7DgCr-3pg"
         },
@@ -977,14 +913,6 @@
             "videoId": "eozdVDA78K0"
         },
         {
-            "name": "Press en Punta",
-            "videoId": "PnBSIrIHbss"
-        },
-        {
-            "name": "Cruces en Polea",
-            "videoId": "taI4XduCuUY"
-        },
-        {
             "name": "Press Inclinada con Mancuerna",
             "videoId": "8iPEnn-ltC8"
         },
@@ -993,12 +921,52 @@
             "videoId": "uUGDRwge4F8"
         },
         {
-            "name": "Dips de Pecho",
-            "videoId": "2z8ddAfrrXE"
-        },
-        {
             "name": "Apertura en Banco",
             "videoId": "eozdVDA78K0"
+        },
+        {
+            "name": "Un Brazo Against Wall",
+            "videoId": "OajrsHSxP_Y"
+        },
+        {
+            "name": "Press inclinado",
+            "videoId": "-zbesyTNztQ"
+        },
+        {
+            "name": "Tumbado Supino Pecho Thremo",
+            "videoId": "p_b-70X7XKU"
+        },
+        {
+            "name": "Lagartijas",
+            "videoId": "IODxDxX7oi4"
+        },
+        {
+            "name": "Around The Worlds",
+            "videoId": "w_Pplr0hI1s"
+        },
+        {
+            "name": "Polea Iron Cross",
+            "videoId": "ivHwc6_Jk1g"
+        },
+        {
+            "name": "Neck Press",
+            "videoId": "JoQzYjQP7uU"
+        },
+        {
+            "name": "One-arm Flat Bench Mancuerna Aperturase",
+            "videoId": "7LnGW4ik3hU"
+        },
+        {
+            "name": "Press en Punta",
+            "videoId": "48L0oQApm_0"
+        },
+        {
+            "name": "Cruces en Polea",
+            "videoId": "QEW6RO0O-ak"
+        },
+        {
+            "name": "Dips de Pecho",
+            "videoId": "3QaC4rZKI8o"
         }
     ],
     "Antebrazos": [
@@ -1009,14 +977,6 @@
         {
             "name": "Curl de antebrazo con polea",
             "videoId": "Avvmae4hIMA"
-        },
-        {
-            "name": "Mancuerna Recostado Pronation",
-            "videoId": "fP0JSmbdFNI"
-        },
-        {
-            "name": "Mancuerna Recostado Supination",
-            "videoId": "nWh5BDD2rlY"
         },
         {
             "name": "Curls de Dedos",
@@ -1093,6 +1053,10 @@
         {
             "name": "Rickshaw Carry",
             "videoId": "pRkHLluG-V8"
+        },
+        {
+            "name": "Lateral Muñeca Pull",
+            "videoId": "P7ZkxA0RNM0"
         }
     ],
     "Glúteos": [
@@ -1185,12 +1149,28 @@
             "videoId": "_BlsGc3H9yk"
         },
         {
-            "name": "Multi-hip",
-            "videoId": "placeholder_video_id"
+            "name": "Suelo Glúteo-ham Elevación",
+            "videoId": "Cxp6D7LEqjM"
+        },
+        {
+            "name": "Hiperextensiones de Cadera",
+            "videoId": "cffBuDsjxU8"
+        },
+        {
+            "name": "Banda Buenos Días (Pull Through)",
+            "videoId": "OmhY5_tVzt0"
+        },
+        {
+            "name": "Glúteo Ham Elevación",
+            "videoId": "Re9RqrxGKvk"
+        },
+        {
+            "name": "Zancada Inversa",
+            "videoId": "kz-UpxOKc0c"
         },
         {
             "name": "Glúteos en Polea",
-            "videoId": "D1kC_1c4h_s"
+            "videoId": "RdkCSdU3ihs"
         }
     ],
     "Isquiotibiales": [
@@ -1209,10 +1189,6 @@
         {
             "name": "Cargada de Potencia con Mancuernas",
             "videoId": "2y4LeUNgZWM"
-        },
-        {
-            "name": "Suelo Glúteo-ham Elevación",
-            "videoId": "Cxp6D7LEqjM"
         },
         {
             "name": "Pesa Rusa Dead Cargada",
@@ -1251,10 +1227,6 @@
             "videoId": "lLBFhBzwCPA"
         },
         {
-            "name": "Open Palm Pesa Rusa Cargada",
-            "videoId": "W2mwlXn3FSw"
-        },
-        {
             "name": "Platform Hamstring Slides",
             "videoId": "EmChfuvQnC0"
         },
@@ -1265,10 +1237,6 @@
         {
             "name": "Tumbado Prono Manual Hamstring",
             "videoId": "VEAv16_YIF0"
-        },
-        {
-            "name": "Hiperextensiones de Cadera",
-            "videoId": "cffBuDsjxU8"
         },
         {
             "name": "Peso Muerto Rumano",
@@ -1315,10 +1283,6 @@
             "videoId": "8_zQcRf9wEk"
         },
         {
-            "name": "Frontal Elevación de Piernass",
-            "videoId": "z0ZLpV41ijY"
-        },
-        {
             "name": "Hamstring-smr",
             "videoId": "N4JkacQIXVw"
         },
@@ -1343,10 +1307,6 @@
             "videoId": "Q_keWP0Iui8"
         },
         {
-            "name": "Seated Floor Hamstring Stretch",
-            "videoId": "aJvfeuu71gw"
-        },
-        {
             "name": "Sentado Hamstring",
             "videoId": "XG2XVE_VcTM"
         },
@@ -1365,10 +1325,6 @@
         {
             "name": "De Pie Toe Touches",
             "videoId": "zOdZjrAMKFI"
-        },
-        {
-            "name": "The Straddle",
-            "videoId": "aU2NjNhcgkI"
         },
         {
             "name": "Upper Espalda-pierna Grab",
@@ -1395,20 +1351,12 @@
             "videoId": "FxCnsoMw-u4"
         },
         {
-            "name": "Linear 3-part Start Technique",
-            "videoId": "aFL0MD2gu7w"
-        },
-        {
             "name": "Linear Acceleration Wall Drill",
             "videoId": "eeqZSZlpDi8"
         },
         {
             "name": "Moving Claw Series",
             "videoId": "d6M3mfAt90E"
-        },
-        {
-            "name": "Vertical Swing",
-            "videoId": "3gB5Vt6GXUY"
         },
         {
             "name": "Curl Nórdico Invertido",
@@ -1423,14 +1371,6 @@
             "videoId": "Z5zzZyNQBr0"
         },
         {
-            "name": "Banda Buenos Días (Pull Through)",
-            "videoId": "OmhY5_tVzt0"
-        },
-        {
-            "name": "Glúteo Ham Elevación",
-            "videoId": "Re9RqrxGKvk"
-        },
-        {
             "name": "Buenos Días",
             "videoId": "",
             "gif": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/Good_Morning/0.jpg"
@@ -1438,10 +1378,6 @@
         {
             "name": "Buenos Días Off Pins",
             "videoId": "e7LHYfvC6GA"
-        },
-        {
-            "name": "Colgadoing Bar Buenos Días",
-            "videoId": "kdDu8pFbnRc"
         },
         {
             "name": "Inverso Banda Peso Muerto Sumo",
@@ -1512,15 +1448,19 @@
             "videoId": "I-mQy77zWMs"
         },
         {
-            "name": "Curl de Piernas",
-            "videoId": "h16m9nAY2jc"
-        },
-        {
             "name": "Peso Muerto con Barra",
             "videoId": "op9kVnSso6Q"
+        },
+        {
+            "name": "Curl de Piernas",
+            "videoId": "9xbBr5Ytl8c"
         }
     ],
     "Dorsales": [
+        {
+            "name": "Supine One-arm Sobre la Cabeza Thremo",
+            "videoId": "MvQGUQNDOPE"
+        },
         {
             "name": "Banda Assisted Pull-up",
             "videoId": "lgE47t3dr2Q"
@@ -1528,10 +1468,6 @@
         {
             "name": "Pull-over",
             "videoId": "YLmUNLWpDQ4"
-        },
-        {
-            "name": "Extensiones de tríceps",
-            "videoId": "vqq2NowgTrk"
         },
         {
             "name": "Dominada Supina",
@@ -1590,10 +1526,6 @@
             "videoId": "pU73XO-SXDA"
         },
         {
-            "name": "Rope Straight-arm Jalón",
-            "videoId": "M5DbyxEGYRw"
-        },
-        {
             "name": "Straight-arm Jalón",
             "videoId": "hAMcfubonDc"
         },
@@ -1634,10 +1566,6 @@
             "videoId": "H0nf-KdSdJ8"
         },
         {
-            "name": "Un Brazo Against Wall",
-            "videoId": "OajrsHSxP_Y"
-        },
-        {
             "name": "One Handed Colgado",
             "videoId": "8ZiF2DtyMx8"
         },
@@ -1648,6 +1576,10 @@
         {
             "name": "Sobre la Cabeza Slam",
             "videoId": "bD0EIlRMoBk"
+        },
+        {
+            "name": "Rope Straight-arm Jalón",
+            "videoId": "fVxZ6tIlXnk"
         }
     ],
     "Lumbares": [
@@ -1656,16 +1588,12 @@
             "videoId": "0XL4cZR2Ink"
         },
         {
-            "name": "Piernas Rígidas Barra Buenos Días",
+            "name": "Buenos días con barra",
             "videoId": "Gb0jbzkA2TU"
         },
         {
             "name": "Cat Stretch",
             "videoId": "BWxZLqWKtGE"
-        },
-        {
-            "name": "Zancada Inversa",
-            "videoId": "kz-UpxOKc0c"
         },
         {
             "name": "Dancer's Stretch",
@@ -1690,10 +1618,6 @@
         {
             "name": "Peso Muerto With Chains",
             "videoId": "0XL4cZR2Ink"
-        },
-        {
-            "name": "Peso Muerto en Déficit",
-            "videoId": "k_jA_e7t5y4"
         },
         {
             "name": "Rack Pull With Bandas",
@@ -1726,6 +1650,10 @@
         {
             "name": "Keg Load",
             "videoId": "PHWitDkm4uY"
+        },
+        {
+            "name": "Peso Muerto en Déficit",
+            "videoId": "WemK4jChKv4"
         }
     ],
     "Espalda Media": [
@@ -2096,10 +2024,6 @@
             "videoId": "lRYBbchqxtI"
         },
         {
-            "name": "Wide Stance Barbell Squat",
-            "videoId": "1-b0oZYj2VA"
-        },
-        {
             "name": "Zercher Squats",
             "videoId": "gD7EcgDTMDo"
         },
@@ -2211,10 +2135,6 @@
         {
             "name": "Quick Leap",
             "videoId": "JJavqSo5A_0"
-        },
-        {
-            "name": "Scissors Jump",
-            "videoId": "ckYOvjrXvho"
         },
         {
             "name": "Side Hop-sprint",
@@ -2413,10 +2333,6 @@
             "videoId": "VxFUL1uvtwo"
         },
         {
-            "name": "Skating",
-            "videoId": "AB96-Wx07uo"
-        },
-        {
             "name": "Stairmaster",
             "videoId": "5w0mxiWCpaw"
         },
@@ -2425,31 +2341,51 @@
             "videoId": "1FNnnGBT81A"
         },
         {
-            "name": "Trail Running/walking",
-            "videoId": "IUXs5LsmW7Y"
-        },
-        {
-            "name": "Walking, Treadmill",
-            "videoId": "2hiNarvOBCg"
-        },
-        {
-            "name": "Prensa 45º",
-            "videoId": "yZ96rflrE4E"
-        },
-        {
             "name": "Leg Extension",
             "videoId": "YyvSfVjQeL0"
         },
         {
-            "name": "Sentadilla Sissy",
-            "videoId": "SZ_J7s2L2g0"
-        },
-        {
             "name": "Sentadilla con Barra",
             "videoId": "ultWZbUMPL8"
+        },
+        {
+            "name": "Wide Stance Barbell Squat",
+            "videoId": "cHacAGoJiUM"
+        },
+        {
+            "name": "Scissors Jump",
+            "videoId": "ZJ0hLoLzSG0"
+        },
+        {
+            "name": "Walking, Treadmill",
+            "videoId": "Zx1cxD84icI"
+        },
+        {
+            "name": "Prensa 45º",
+            "videoId": "8gPJfr-2aRM"
+        },
+        {
+            "name": "Sentadilla Sissy",
+            "videoId": "MN8vSG32J_g"
         }
     ],
     "Hombros": [
+        {
+            "name": "Mancuerna Lateral Bend",
+            "videoId": "HFf5WDmtHuE"
+        },
+        {
+            "name": "Un Brazo Alto-pulley Polea Lateral Bends",
+            "videoId": "wi8D8YHRMlA"
+        },
+        {
+            "name": "Curl de Barbilla",
+            "videoId": "Qfps6vvpFwM"
+        },
+        {
+            "name": "Curl de Barbilla de Pie de Agarre Apretado",
+            "videoId": "YkAcY9-6DoE"
+        },
         {
             "name": "Alternating Cable Shoulder Press",
             "videoId": "ERgUy2_D_aM"
@@ -2551,15 +2487,15 @@
             "videoId": "DfgI6sGn9iQ"
         },
         {
-            "name": "Mancuerna Recostado Un Brazo Posterior Elevación Lateral",
-            "videoId": "zBqZqAjCnR4"
+            "name": "Elevaciones laterales con mancuernas",
+            "videoId": "UQkdNBpjFDo"
         },
         {
             "name": "Mancuerna Recostado Posterior Elevación Lateral",
             "videoId": "zBqZqAjCnR4"
         },
         {
-            "name": "Dumbbell One-arm Shoulder Press",
+            "name": "press de hombro unilateral",
             "videoId": "S1Kf4Xi8pxo"
         },
         {
@@ -2665,10 +2601,6 @@
         {
             "name": "Bajo Pulley Remo To Neck",
             "videoId": "iyOM6y5ADAQ"
-        },
-        {
-            "name": "Recostado Un Brazo Elevación Lateral",
-            "videoId": "zBqZqAjCnR4"
         },
         {
             "name": "Recostado Deltoides Posterior Elevación",
@@ -2811,14 +2743,6 @@
             "videoId": "KCw9amy9vxA"
         },
         {
-            "name": "Press Arnold",
-            "videoId": "3ml7BH7m7SE"
-        },
-        {
-            "name": "De Pie Mancuerna Straight-arm Frontal Delt Elevación Above Head",
-            "videoId": "G_sO-uwqw1k"
-        },
-        {
             "name": "Press Militar con Barra",
             "videoId": "VXkvPm-vIlQ"
         },
@@ -2839,10 +2763,6 @@
             "videoId": "tnn85noMjWs"
         },
         {
-            "name": "Press inclinado",
-            "videoId": "-zbesyTNztQ"
-        },
-        {
             "name": "Two-arm Pesa Rusa Cargada",
             "videoId": "oTOAQu0ujCM"
         },
@@ -2859,10 +2779,6 @@
             "videoId": "sr_U0jBE89A"
         },
         {
-            "name": "Arm Circles",
-            "videoId": "kjvnHb9PCMs"
-        },
-        {
             "name": "Chair Upper Body Stretch",
             "videoId": "JUgWhMBNIU0"
         },
@@ -2875,20 +2791,12 @@
             "videoId": "HFf5WDmtHuE"
         },
         {
-            "name": "Hombro Circles",
-            "videoId": "VAWNLYGORew"
-        },
-        {
             "name": "Elevación de hombros",
             "videoId": "UQkdNBpjFDo"
         },
         {
             "name": "Shoulder Stretch",
             "videoId": "95ln1RTfCWw"
-        },
-        {
-            "name": "Lateral Muñeca Pull",
-            "videoId": "P7ZkxA0RNM0"
         },
         {
             "name": "Upward Stretch",
@@ -2955,16 +2863,28 @@
             "videoId": "3VcKaXpzqRo"
         },
         {
+            "name": "Plate Twist",
+            "videoId": "sSORSLJBJZI"
+        },
+        {
+            "name": "Press Arnold",
+            "videoId": "llERM60yGZc"
+        },
+        {
+            "name": "De Pie Mancuerna Straight-arm Frontal Delt Elevación Above Head",
+            "videoId": "jk7YrK79ciA"
+        },
+        {
             "name": "Vuelos Posteriores con Mancuerna",
-            "videoId": "zPqy0aTdvx8"
+            "videoId": "8M95Q-iv8lE"
         },
         {
             "name": "Flexiones en V",
-            "videoId": "sposDXWW0Uk"
+            "videoId": "u1xmkwOnOOI"
         },
         {
             "name": "Tirón al Mentón",
-            "videoId": "amCU-ziCQiQ"
+            "videoId": "Mol4rBxo-Bc"
         }
     ],
     "Trapecios": [
@@ -3026,10 +2946,14 @@
         },
         {
             "name": "Encogimiento con Barra",
-            "videoId": "NAqCVe2dtWs"
+            "videoId": "xgLOVCSFTAc"
         }
     ],
     "Tríceps": [
+        {
+            "name": "Extensiones de tríceps",
+            "videoId": "vqq2NowgTrk"
+        },
         {
             "name": "Banda Skull Crusher",
             "videoId": "w4OPxqivzLQ"
@@ -3039,8 +2963,8 @@
             "videoId": "oVs-HluNKP0"
         },
         {
-            "name": "Body-up",
-            "videoId": "do1Ip6P4BlY"
+            "name": "Push Ups de Tríceps",
+            "videoId": "JG1EpdAg4kU"
         },
         {
             "name": "Ejercicios Tríceps",
@@ -3127,10 +3051,6 @@
             "videoId": "a4Yxi1vyc2A"
         },
         {
-            "name": "Recostado Agarre Cerrado Barra Tríceps Extensión Behind The Head",
-            "videoId": "nrIbDsu1WNo"
-        },
-        {
             "name": "Press Francés con Barra de Agarre Cerrado",
             "videoId": "43rg7fBNP2w"
         },
@@ -3141,10 +3061,6 @@
         {
             "name": "Lying Triceps Press",
             "videoId": "Mq9eoGIiCSU"
-        },
-        {
-            "name": "Máquina Tríceps Extensión",
-            "videoId": "e4hPTG5V9es"
         },
         {
             "name": "Patada de Tríceps",
@@ -3267,10 +3183,6 @@
             "videoId": "NUmJkdFMRho"
         },
         {
-            "name": "Tumbado Supino Pecho Thremo",
-            "videoId": "p_b-70X7XKU"
-        },
-        {
             "name": "Bench Press - Powerlifting",
             "videoId": "IPSXw5LCBQc"
         },
@@ -3295,40 +3207,40 @@
             "videoId": "9IS38p0T-jc"
         },
         {
-            "name": "Lagartijas",
-            "videoId": "IODxDxX7oi4"
-        },
-        {
-            "name": "Press Francés",
-            "videoId": "jP7DNKQpiGs"
-        },
-        {
             "name": "Dips de Tríceps",
             "videoId": "oVs-HluNKP0"
         },
         {
-            "name": "Skullcrushers",
-            "videoId": "d_KZxkH_0cM"
+            "name": "Recostado Agarre Cerrado Barra Tríceps Extensión Behind The Head",
+            "videoId": "K3mFeNz4e3w"
         },
         {
-            "name": "Arm Extension (Máquina)",
-            "videoId": "placeholder_video_id"
+            "name": "Máquina Tríceps Extensión",
+            "videoId": "1AFJTda1btg"
+        },
+        {
+            "name": "Press Francés",
+            "videoId": "CAUWI4sNPKk"
+        },
+        {
+            "name": "Skullcrushers",
+            "videoId": "zR9gty7LUxE"
         },
         {
             "name": "Extensión en Polea con Barra",
-            "videoId": "2-LAMcPzUEo"
+            "videoId": "S1mPrwz8JWI"
         },
         {
             "name": "Extensión en Polea con Soga",
-            "videoId": "kiUkJGJqbDA"
+            "videoId": "vqq2NowgTrk"
         },
         {
             "name": "Press Cerrado con Barra",
-            "videoId": "n575Z1249e4"
+            "videoId": "kCuB4PfbMPg"
         },
         {
             "name": "Fondo en Banco",
-            "videoId": "psRVb56f4dM"
+            "videoId": "6DgFuHLle9w"
         }
     ],
     "Aductores": [
@@ -3355,10 +3267,6 @@
         {
             "name": "Elevaciones laterales de pierna",
             "videoId": "AMcYlPOhGSg"
-        },
-        {
-            "name": "Side Lying Groin Stretch",
-            "videoId": "4IvU_AJZt0w"
         },
         {
             "name": "Lateral Bound",
@@ -3400,7 +3308,7 @@
         },
         {
             "name": "Máquina Abductores",
-            "videoId": "y_t4J9_0xM0"
+            "videoId": "COHThgpCyTA"
         }
     ],
     "Oblicuos": [
@@ -3423,10 +3331,6 @@
         {
             "name": "Pallof Press With Rotation",
             "videoId": "auOA-GeHhww"
-        },
-        {
-            "name": "Plate Twist",
-            "videoId": "sSORSLJBJZI"
         },
         {
             "name": "Torsión Rusa",
@@ -3456,22 +3360,6 @@
     ],
     "Espalda": [
         {
-            "name": "Dead Hang",
-            "videoId": "iC952-pDHKk"
-        },
-        {
-            "name": "Chin-ups",
-            "videoId": "1U0xQo7W1Xg"
-        },
-        {
-            "name": "Pullovers",
-            "videoId": "5Y8s6zV8x_0"
-        },
-        {
-            "name": "Vertical Trac",
-            "videoId": "placeholder_video_id"
-        },
-        {
             "name": "Lateral Pulldown",
             "videoId": "CAwf7n6Luuc"
         },
@@ -3481,15 +3369,27 @@
         },
         {
             "name": "Remo a Un Brazo con Mancuerna",
-            "videoId": "5PoEkso4zVo"
+            "videoId": "https://www.instagram.com/reel/DKaFaKXswNY"
+        },
+        {
+            "name": "Dead Hang",
+            "videoId": "9eY15prKcUY"
+        },
+        {
+            "name": "Chin-ups",
+            "videoId": "iNJ5QW3YMAg"
+        },
+        {
+            "name": "Pullovers",
+            "videoId": "w1h4Fu_DRAg"
         },
         {
             "name": "Remo con Barra",
-            "videoId": "9efgcRveMFQ"
+            "videoId": "sr_U0jBE89A"
         },
         {
             "name": "Encogimientos con Barra",
-            "videoId": "NAqCVe2dtWs"
+            "videoId": "xgLOVCSFTAc"
         }
     ]
 }
